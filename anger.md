@@ -1,4 +1,4 @@
-This function angers the executing entity against another one, if possible.
+This function angers the executing entity against another one, if the specified target is a valid target and is within reach.
 
 The following mobs can execute this function as intended:
 * Zombie piglins
@@ -18,16 +18,16 @@ Passive mobs and non-mob entities cannot be forcibly angered.
 * `aestd:input AngerTarget` storage tag: the UUID of the anger target as an int array
 * `$in.anger_time aestd` score: the anger duration in ticks, if applicable
 
-## Example
+## Examples
 
+The following function will force all bees to attack a random player for 20 minutes:
 ```mcfunction
-# This function will force all bees to attack a random player for 20 minutes
 data modify storage aestd:input AngerTarget set from entity @r UUID
 scoreboard players set $in.anger_time aestd 24000
 execute as @e[type=minecraft:bee] run function aestd1:entity/anger
 ```
 
-Another example: get iron golems to attack nearby sheep
+The following functions will get iron golems to attack nearby sheep:
 ```mcfunction
 # mypack/main.mcfunction
 scoreboard players set $in.anger_time aestd 6000
