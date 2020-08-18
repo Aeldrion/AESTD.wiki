@@ -16,3 +16,11 @@ execute at @e[type=minecraft:creeper, sort=nearest, limit=1] run function aestd1
 scoreboard players operation $out aestd /= $50 aestd.const
 tellraw @s actionbar {"score": {"name": "$out", "objective": "aestd"}}
 ```
+
+## Technical details
+
+The coordinates of the executing position are determined using a newly spawned entity's `Pos` NBT tag. The coordinates of the executing entity are grabbed from its `Pos` tag. The distance is calculated using the following formula:
+
+![Euclidean distance formula between two points in a 3D space](https://bit.ly/323YQcL)
+
+The square root is calculated using the [aestd1:math/square_root](https://github.com/Aeldrion/AESTD/wiki/square_root) function.
